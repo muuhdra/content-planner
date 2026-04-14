@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
+const distDir = process.env.NEXT_DIST_DIR?.trim()
+
+const nextConfig: NextConfig = distDir
+  ? {
+      distDir,
+    }
+  : {}
 
 export default nextConfig;
